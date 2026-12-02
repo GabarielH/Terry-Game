@@ -10,5 +10,21 @@ typedef enum EstadoMenu
     MENU_SALIR
 }EstadoMenu;
 
+typedef struct GotaSangre
+{
+    float x;
+    float y;
+    float longitud;
+    float velocidad;
+    bool activa;
+}GotaSangre;
+
+
+void InicializarMenu();
+void ActualizarMenu();
+EstadoMenu ObtenerEstadoMenu();
+static void DibujarFondoMenu();
+void DibujarMenu();
+void LiberarMenu();
 
 #endif

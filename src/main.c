@@ -1,7 +1,9 @@
 #include <raylib.h>
 #include "escenario.h"
+#include "menu.h"
 
-int main(void) {
+int main(void)
+{
     InitWindow(800, 600, "Terry");
     SetTargetFPS(60);
 
@@ -16,19 +18,48 @@ int main(void) {
     Escenario bosque;
     InicializaEscenario(&bosque);
 
-    DisableCursor();
-    while(!WindowShouldClose())
-    {
-        UpdateCamera(&camara, CAMERA_FIRST_PERSON);
-        BeginDrawing();
-            ClearBackground((Color){10, 12, 18, 255});
-            BeginMode3D(camara);
-                DibujarEscenario(&bosque);
-            EndMode3D();
+    InicializarMenu();
 
-            DrawFPS(10, 10);
+    EstadoMenu estado = MENU_PRINCIPAL;
+
+    while(!WindowShouldClose()) {
+        ClearBackground((Color){3, 3, 4, 255});
+
+        if(estado == MENU_PRINCIPAL)
+        {
+            ActualizarMenu();
+            estado = ObtenerEstadoMenu();
+
+            //Si el usuario presiono Jugar
+            if(estado == MENU_JUGANDO)
+                DisableCursor();
+        }
+        //Actualiza la camara mientras jugamos
+        else if(estado == MENU_JUGANDO)
+        {
+            Vector3 posAnterior = camara.position;
+
+            UpdateCamera(&camara, CAMERA_FIRST_PERSON);
+            Colisiones(&bosque, &camara, posAnterior);
+        }
+        BeginDrawing();
+            if(estado == MENU_PRINCIPAL)
+                DibujarMenu();
+            else if(estado == MENU_JUGANDO)
+            {
+                BeginMode3D(camara);
+                DibujarEscenario(&bosque, camara.position);
+                EndMode3D();
+
+                DrawFPS(10, 10);
+            }
         EndDrawing();
+
+        //Salir
+        if(estado == MENU_SALIR)
+            break;
     }
+    LiberarMenu();
     LiberarEscenario(&bosque);
     CloseWindow();
     return 0;
