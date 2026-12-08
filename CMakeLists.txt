@@ -19,5 +19,11 @@ add_executable(ProyectoFinal
         src/escenario.h
         src/escenario.c
         src/menu.c
-        src/menu.h)
+        src/menu.h
+        src/cinematica.h
+        src/cinematica.c
+        src/jugador.h
+        src/jugador.c
+        src/final.h
+        src/final.c)
 target_link_libraries(ProyectoFinal PRIVATE raylib)
