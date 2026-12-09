@@ -117,7 +117,7 @@ void InicializarCinematica(Escena *esc)
     EncolarEscena(esc, "../assets/cinematica/paper3.png", "../assets/audios/audio3.ogg",
         NULL, 0.37f, (Vector2){400.0f, 308.0f}, 30.0f);
     EncolarEscena(esc, "../assets/cinematica/paper4.png", "../assets/audios/audio4.ogg",
-        NULL, 0.34f, (Vector2){400.0f, 308.0f}, 30.0f);
+        NULL, 0.34f, (Vector2){400.0f, 308.0f}, 27.0f);
     EncolarEscena(esc, "../assets/cinematica/paper5.png", "../assets/audios/audio5.ogg",
         NULL, 0.37f, (Vector2){400.0f, 308.0f}, 30.0f);
 

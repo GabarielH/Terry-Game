@@ -42,25 +42,3 @@ nuevamente la salida.
 > No se aceptan modificaciones externas sin autorización previa,
 > salvo los permisos de revisión académica otorgados para su evaluación.
 ---
-## Estructura del Repositorio
-
-```text
-ProyectoFinal_HGNC/
-├── src/                  #Código fuente y encabezados
-│   ├── main.c            #Bucle principal (60 FPS) y máquina de estados global
-│   ├── menu.c/menu.h     #Menú principal, fuentes temáticas y partículas de sangre
-│   ├── cinematica.c/.h   #Cola FIFO de escenas narrativas
-│   ├── jugador.c/.h      #Cámara 3D, movimiento, sprint, vida, HUD y sonido de pasos
-│   ├── escenario.c/.h    #Bosque procedural, colisiones, shaders, linterna, IA y temporizador
-│   └── final.c/.h        #Pantallas de desenlace
-├── assets/               #Recursos multimedia del proyecto
-│   ├── audios/           #Pistas en formato .ogg 
-│   ├── cinematica/       #Texturas de recortes de periódico
-│   ├── fuentes/          #Tipografías TTF 
-│   ├── menu/             #Recursos gráficos del menú principal
-│   ├── modelos/          #Modelos 3D en formato .glb
-│   ├── shaders/          #Shaders en GLSL 
-│   └── texturas/         #Texturas del terreno y carretera 
-├── doc/                  #Documentación técnica en PDF y diagramas de arquitectura
-├── CMakeLists.txt        #Configuración de compilación con CMake
-└── README.md             #Guía de instalación, compilación y controles

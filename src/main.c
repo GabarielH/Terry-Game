@@ -32,6 +32,7 @@ int main(void)
 
     while(!WindowShouldClose())
     {
+        //Obtiene el tiempo
         float dt = GetFrameTime();
 
         if(estado == MENU_PRINCIPAL)

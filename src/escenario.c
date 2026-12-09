@@ -560,7 +560,7 @@ void ActualizarTerry(Terry *terry, float dt, Jugador *jugador)
     else if(distCamSq <= radio  && posCamara.z <  0.0f)
     {
         terry->destino = posCamara;
-        terry->velocidad = 5.5f;
+        terry->velocidad = 6.0f;
         nuevaAnimacion = 1;
         persiguiendo = true;
     }
